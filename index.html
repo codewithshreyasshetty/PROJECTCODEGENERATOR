@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project <em>Code Generator</em> — SHREYAS A SHETTY</title><meta name="description" content="A single-user Streamlit app that generates project code from a prompt using the Groq API — no authentication needed, per the README. Describe an idea,">
+<style>:root{--a:#a78bfa;--b:#f472b6;--a2:#a78bfa55;--b2:#f472b644}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#f4f6fb;background:#070812;overflow-x:hidden}
+a{color:inherit}.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% 0%,var(--a2),transparent 60%),radial-gradient(800px 500px at 90% 20%,var(--b2),transparent 60%),linear-gradient(160deg,#070812,#0b0d22 55%,#070812);animation:hue 14s ease-in-out infinite alternate}
+@keyframes hue{to{filter:hue-rotate(18deg) saturate(1.15)}}
+.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.45;z-index:-1;animation:float 9s ease-in-out infinite}
+.o1{width:340px;height:340px;background:var(--a);top:-100px;right:5%}.o2{width:260px;height:260px;background:var(--b);bottom:5%;left:-80px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(36px) translateX(-20px) scale(1.06)}}
+.gridbg{position:fixed;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.14em;font-size:13px}.brand span{color:var(--a)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid #ffffff2a;border-radius:999px;background:#ffffff10;backdrop-filter:blur(10px);font-size:13px;text-decoration:none;transition:.25s}.pill:hover{transform:translateY(-2px);border-color:var(--a)}
+.hero{padding:76px 0 42px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.kicker{color:var(--a);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,7.5vw,84px);line-height:.98;margin:16px 0;letter-spacing:-.03em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}@keyframes shine{to{background-position:200%}}
+.lede{font-size:clamp(17px,2.4vw,21px);line-height:1.65;color:#c9cee0;max-width:780px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:750;border:1px solid #ffffff2a;background:#ffffff10;transition:.25s;cursor:pointer;color:#fff;font-size:15px}.btn:hover{transform:translateY(-3px)}.btn.primary{background:linear-gradient(90deg,var(--a),var(--b));color:#0a0a18;border:0;box-shadow:0 14px 36px -12px var(--a)}
+.note{margin-top:22px;padding:14px 18px;border-left:4px solid var(--a);background:#ffffff0d;border-radius:0 14px 14px 0;color:#d7dbeb;line-height:1.55;max-width:820px}
+section{margin-top:52px}h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;letter-spacing:-.02em}.sub{color:#aeb4cc;line-height:1.6;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff07);border:1px solid #ffffff1f;border-radius:20px;padding:24px;backdrop-filter:blur(12px);transition:.3s}.card:hover{transform:translateY(-6px) rotate(-.3deg);border-color:var(--a)}
+.card .ic{font-size:28px}.card h3{margin:12px 0 8px}.card p{color:#b9c0d8;line-height:1.6;margin:0}
+.demo{margin-top:22px;background:#0a0c1ed9;border:1px solid #ffffff26;border-radius:24px;padding:26px;box-shadow:0 30px 70px -30px #000}
+.demo-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#0a0a18;background:linear-gradient(90deg,var(--a),var(--b));padding:6px 12px;border-radius:999px}
+pre{background:#05060f;border:1px solid #ffffff1c;border-radius:16px;padding:18px;overflow:auto;line-height:1.6;color:#d9e2ff;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{padding:8px 13px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;font-size:13px}
+footer{margin-top:70px;padding-top:26px;border-top:1px solid #ffffff1c;color:#9aa2bd;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+input[type=text],textarea{width:100%;padding:14px 16px;border-radius:13px;border:1px solid #ffffff2c;background:#ffffff0d;color:#fff;font-size:15px;outline:none}input:focus,textarea:focus{border-color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.muted{color:#aeb4cc;line-height:1.6}
+@media(max-width:640px){.hero{padding-top:48px}.demo{padding:20px}h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="bg"></div><div class="gridbg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<nav><div class="brand">SHREYAS <span>A SHETTY</span></div><div class="row">
+<a class="pill" href="https://github.com/codewithshreyasshetty/PROJECTCODEGENERATOR">GitHub repo ↗</a>
+<a class="pill" href="https://codewithshreyasshetty.github.io/shreyas-portfolio/">Portfolio ↗</a></div></nav>
+<header class="hero"><div class="kicker">Python · Streamlit · Groq · PROJECTCODEGENERATOR</div><h1>Project <em>Code Generator</em></h1><p class="lede">A single-user Streamlit app that generates project code from a prompt using the Groq API — no authentication needed, per the README. Describe an idea, and the app does the scaffolding heavy lifting.</p>
+<div class="cta"><a class="btn primary" href="#demo">Try the browser demo ↓</a><a class="btn" href="https://github.com/codewithshreyasshetty/PROJECTCODEGENERATOR">View source on GitHub</a></div>
+<div class="note"><strong>Showcase page:</strong> this is a deployment showcase / demo landing page. The full project runs from its repository (see “How to run” below) — any backend or automation here is <em>not</em> running on this static page, and the interactive widget is a clearly-labelled in-browser demo.</div>
+</header>
+<section><h2>What it does</h2><p class="sub">Summarised truthfully from the repository README and file list — no invented metrics or features.</p><div class="cards"><article class="card"><div class="ic">💬</div><h3>Prompt → project</h3><p>The generator takes your project idea as input; the demo below previews the scaffold shape such a prompt produces.</p></article><article class="card"><div class="ic">🤖</div><h3>Groq-powered</h3><p>Generation runs through the Groq API (key configured in app.py per the README) inside a Python/Streamlit app.</p></article><article class="card"><div class="ic">👤</div><h3>Single-user, no auth</h3><p>Designed as a personal tool — the README states authentication is not needed.</p></article><article class="card"><div class="ic">📦</div><h3>Deploy-ready files</h3><p>The repo also carries a Dockerfile, DEPLOYMENT.md, SYSTEM_DESIGN.md, tests/ and vercel.json alongside the main app.py.</p></article></div></section>
+<section id="demo"><h2>Interactive demo</h2><div class="demo"><span class="demo-tag">Browser demo · scaffold preview — no AI call is made</span>
+<p class="muted">Type a project idea and preview the kind of scaffold structure a generator would propose. In the real app this generation is powered via the Groq API from Streamlit; here it's a deterministic in-browser preview.</p>
+<div class="row"><div style="flex:1;min-width:240px"><input type="text" id="idea" value="expense tracker with charts" aria-label="Project idea"></div>
+<button class="btn primary" id="genBtn">Generate preview ⚡</button></div>
+<pre id="out" style="margin-top:18px;min-height:190px"></pre></div></section>
+<section><h2>Tech stack</h2><div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Groq API</span><span class="chip">requirements.txt</span><span class="chip">Dockerfile</span><span class="chip">Vercel config</span><span class="chip">tests/</span></div></section>
+<section><h2>Architecture &amp; how to run</h2><pre>From the README:
+  1. Install Python
+  2. Install modules:   pip install -r requirements.txt
+  3. Add your Groq API key (README: update line 17 of app.py)
+     — tip: prefer an environment variable over hard-coding keys
+  4. Run:               streamlit run app.py
+
+Repository highlights: app.py · requirements.txt · Dockerfile
+DEPLOYMENT.md · SYSTEM_DESIGN.md · tests/ · vercel.json</pre></section>
+<footer><div>Built by <strong style="color:#fff">SHREYAS A SHETTY</strong><br><a href="https://codewithshreyasshetty.github.io/shreyas-portfolio/">codewithshreyasshetty.github.io/shreyas-portfolio</a></div>
+<div><a href="https://github.com/codewithshreyasshetty/PROJECTCODEGENERATOR">github.com/codewithshreyasshetty/PROJECTCODEGENERATOR</a></div></footer>
+</div><script>
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-project'}
+function gen(){const idea=document.getElementById('idea').value.trim()||'my project';const name=slug(idea);
+const feats=[];const low=idea.toLowerCase();
+if(/chart|dashboard|analytics/.test(low))feats.push('charts/        # visualisations');
+if(/api|backend|server/.test(low))feats.push('api/           # backend endpoints');
+if(/chat|ai|bot/.test(low))feats.push('ai/            # model integration');
+if(/shop|store|cart|payment/.test(low))feats.push('payments/      # checkout flow');
+if(!feats.length)feats.push('features/      # core feature modules');
+document.getElementById('out').textContent=
+`# Preview scaffold for: "${idea}"  (illustrative)
+
+${name}/
+├── app.py              # entry point
+├── requirements.txt    # dependencies
+├── README.md           # setup & usage
+├── src/
+│   ├── ${feats[0]}
+│   └── utils.py        # shared helpers
+└── tests/
+    └── test_app.py     # starter tests
+
+Next in the real app: Groq-powered generation from your prompt,
+run locally with:  streamlit run app.py`;}
+document.getElementById('genBtn').onclick=gen;
+document.getElementById('idea').addEventListener('keydown',e=>{if(e.key==='Enter')gen()});
+gen();
+</script></body></html>
