@@ -2,49 +2,45 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    env:
+      REGISTRY: ${{ secrets.REGISTRY }}
+      IMAGE_NAME: ${{ secrets.IMAGE_NAME }}
+      TAG: ${{ github.sha }}
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.12'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-    - name: Run tests
-      run: |
-        pytest -q
+      - name: Run tests
+        run: pytest -q
 
-    - name: Build Docker image
-      env:
-        REGISTRY: ${{ secrets.REGISTRY }}
-        IMAGE_NAME: ${{ secrets.IMAGE_NAME }}
-        TAG: ${{ github.sha }}
-      run: |
-        echo "Building Docker image..."
-        docker build -t $REGISTRY/$IMAGE_NAME:$TAG .
+      - name: Build Docker image
+        run: |
+          if [ -n "$REGISTRY" ] && [ -n "$IMAGE_NAME" ]; then
+            IMAGE="$REGISTRY/$IMAGE_NAME:$TAG"
+          else
+            IMAGE="projectcodegenerator:$TAG"
+          fi
+          docker build -t "$IMAGE" .
 
-    - name: Push image (if registry set)
-      if: env.REGISTRY != '' && env.IMAGE_NAME != ''
-      env:
-        REGISTRY: ${{ secrets.REGISTRY }}
-        IMAGE_NAME: ${{ secrets.IMAGE_NAME }}
-        TAG: ${{ github.sha }}
-        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-      run: |
-        echo "Logging into registry"
-        echo $DOCKER_PASSWORD | docker login $REGISTRY -u $DOCKER_USERNAME --password-stdin
-        docker push $REGISTRY/$IMAGE_NAME:$TAG
+      - name: Push Docker image
+        if: ${{ env.REGISTRY != '' && env.IMAGE_NAME != '' }}
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        run: |
+          echo "$DOCKER_PASSWORD" | docker login "$REGISTRY" -u "$DOCKER_USERNAME" --password-stdin
+          docker push "$REGISTRY/$IMAGE_NAME:$TAG"
